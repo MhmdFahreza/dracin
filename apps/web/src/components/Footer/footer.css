@@ -1,0 +1,469 @@
+/* =============================================================================
+   src/components/Footer/footer.css
+   
+   Footer styles — designed for CDrama's dark-orange aesthetic.
+   
+   Responsive breakpoints
+   ────────────────────────────────────────────────────────────────────────────
+   • ≥ 1280px  (xl)   — 4-column grid (brand | nav×2 | social | app)
+   • ≥  960px  (lg)   — 3-column grid; app block drops below
+   •  640–959  (md)   — 2-column nav + stacked social/app
+   • < 640px   (sm)   — single column, fully stacked
+   ============================================================================= */
+
+/* ── Custom properties (override in :root or a theme file) ─────────────────── */
+.footer {
+  --footer-bg:          #0a0a0a;
+  --footer-border:      rgba(249 115 22 / 0.18);
+  --footer-heading-col: #f97316;      /* orange-500 */
+  --footer-text-col:    #a1a1aa;      /* zinc-400   */
+  --footer-link-hover:  #ffffff;
+  --footer-icon-bg:     rgba(255 255 255 / 0.06);
+  --footer-icon-hover:  rgba(249 115 22 / 0.22);
+  --footer-badge-bg:    rgba(255 255 255 / 0.05);
+  --footer-badge-hover: rgba(249 115 22 / 0.15);
+  --footer-bottom-sep:  rgba(255 255 255 / 0.07);
+  --footer-pad-x:       clamp(1.25rem, 5vw, 4rem);
+  --footer-pad-y:       3.5rem;
+}
+
+/* ── Shell ─────────────────────────────────────────────────────────────────── */
+.footer {
+  background-color: var(--footer-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial glow — purely decorative */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 0%, rgba(249 115 22 / 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 85% 100%, rgba(249 115 22 / 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── Top divider ───────────────────────────────────────────────────────────── */
+.footer__divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--footer-border) 20%,
+    rgba(249 115 22 / 0.5) 50%,
+    var(--footer-border) 80%,
+    transparent 100%
+  );
+}
+
+/* ── Inner wrapper ─────────────────────────────────────────────────────────── */
+.footer__inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--footer-pad-y) var(--footer-pad-x) calc(var(--footer-pad-y) * 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* ── Main grid ─────────────────────────────────────────────────────────────── */
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr 1fr;
+  gap: 2.5rem 2rem;
+  align-items: start;
+}
+
+/* ── Brand ─────────────────────────────────────────────────────────────────── */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.footer-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.footer-brand__logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(249 115 22 / 0.4);
+}
+
+.footer-brand__logo-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.footer-brand__tagline {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--footer-text-col);
+  max-width: 22ch;
+}
+
+/* ── Nav columns ───────────────────────────────────────────────────────────── */
+.footer-nav {
+  display: contents; /* each child column becomes a direct grid cell */
+}
+
+.footer-nav__column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.footer-nav__heading {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--footer-heading-col);
+  margin: 0 0 0.375rem;
+}
+
+.footer-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-nav__link {
+  display: inline-block;
+  font-size: 0.8125rem;
+  color: var(--footer-text-col);
+  text-decoration: none;
+  transition: color 0.18s ease, translate 0.18s ease;
+}
+
+.footer-nav__link:hover,
+.footer-nav__link:focus-visible {
+  color: var(--footer-link-hover);
+  translate: 3px 0;
+  outline: none;
+}
+
+/* ── Social ────────────────────────────────────────────────────────────────── */
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-social__icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-social__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  background: var(--footer-icon-bg);
+  color: var(--footer-text-col);
+  text-decoration: none;
+  border: 1px solid rgba(255 255 255 / 0.08);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, scale 0.15s ease;
+}
+
+.footer-social__icon-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.footer-social__icon-btn:hover,
+.footer-social__icon-btn:focus-visible {
+  background: var(--footer-icon-hover);
+  color: #f97316;
+  border-color: rgba(249 115 22 / 0.4);
+  scale: 1.1;
+  outline: none;
+}
+
+.footer-social__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* ── App badges ────────────────────────────────────────────────────────────── */
+.footer-app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.footer-app__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-app__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  background: var(--footer-badge-bg);
+  border: 1px solid rgba(255 255 255 / 0.08);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  width: fit-content;
+}
+
+.footer-app__badge:hover,
+.footer-app__badge:focus-visible {
+  background: var(--footer-badge-hover);
+  border-color: rgba(249 115 22 / 0.35);
+  outline: none;
+}
+
+.footer-app__badge svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.footer-app__badge-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-app__badge-sub {
+  font-size: 0.625rem;
+  color: var(--footer-text-col);
+  line-height: 1.2;
+}
+
+.footer-app__badge-main {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+/* QR code */
+.footer-app__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+
+.footer-app__qr-inner {
+  width: 80px;
+  height: 80px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 8px;
+  color: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-app__qr-inner svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-app__qr-caption {
+  font-size: 0.6875rem;
+  color: var(--footer-text-col);
+  margin: 0;
+}
+
+/* ── Bottom strip ──────────────────────────────────────────────────────────── */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--footer-bottom-sep);
+}
+
+.footer-bottom__copy {
+  font-size: 0.75rem;
+  color: #52525b; /* zinc-600 */
+  margin: 0;
+}
+
+.footer-bottom__legal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.footer-bottom__legal li + li::before {
+  content: "·";
+  color: #3f3f46; /* zinc-700 */
+  margin-right: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.footer-bottom__legal-link {
+  font-size: 0.75rem;
+  color: #52525b;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-bottom__legal-link:hover,
+.footer-bottom__legal-link:focus-visible {
+  color: var(--footer-text-col);
+  outline: none;
+}
+
+/* =============================================================================
+   Responsive
+   ============================================================================= */
+
+/* Large (1024 – 1279px) — 4 columns, drop separate brand-area into full width */
+@media (max-width: 1279px) {
+  .footer__grid {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  }
+
+  /* Brand spans full row on top */
+  .footer-brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .footer-brand__tagline {
+    max-width: 40ch;
+  }
+}
+
+/* Medium (768 – 1023px) — 3 columns */
+@media (max-width: 1023px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem 1.5rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+
+/* Tablet (640 – 767px) — 2 columns */
+@media (max-width: 767px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-brand__tagline {
+    max-width: 100%;
+  }
+
+  .footer-social,
+  .footer-app {
+    grid-column: span 1;
+  }
+}
+
+/* Mobile (< 640px) — single column */
+@media (max-width: 639px) {
+  :root {
+    --footer-pad-y: 2.5rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer-brand {
+    grid-column: 1;
+  }
+
+  .footer-social__icons {
+    gap: 0.625rem;
+  }
+
+  .footer-social__icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .footer-app__badges {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .footer__inner {
+    gap: 2rem;
+  }
+}
+
+/* Reduced-motion: disable hover translate on links */
+@media (prefers-reduced-motion: reduce) {
+  .footer-nav__link,
+  .footer-social__icon-btn,
+  .footer-app__badge {
+    transition: none;
+  }
+
+  .footer-nav__link:hover {
+    translate: none;
+  }
+
+  .footer-social__icon-btn:hover {
+    scale: 1;
+  }
+}
