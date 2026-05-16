@@ -1,0 +1,838 @@
+/* ═══════════════════════════════════════════════════
+   CDRAMA – Home Page Styles
+   Brand Identity: ORANGE — bold, warm, cinematic
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Design Tokens ─── */
+:root {
+  /* Backgrounds — warm dark, bukan biru/ungu */
+  --color-bg:              #0d0906;
+  --color-surface:         #161009;
+  --color-surface-hover:   #1f1610;
+  --color-border:          rgba(249, 115, 22, 0.12);
+
+  /* Brand Orange */
+  --color-accent:          #f97316;
+  --color-accent-hover:    #fb923c;
+  --color-accent-deep:     #ea6c08;
+  --color-accent-muted:    rgba(249, 115, 22, 0.15);
+  --color-accent-glow:     rgba(249, 115, 22, 0.35);
+
+  /* Gold highlight */
+  --color-gold:            #fbbf24;
+
+  /* Text */
+  --color-text-primary:    #fff8f0;
+  --color-text-secondary:  #c4a882;
+  --color-text-muted:      #7a5c3a;
+
+  /* Overlay */
+  --color-overlay:         rgba(13, 9, 6, 0.7);
+
+  /* Radii */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 28px rgba(0, 0, 0, 0.6);
+  --shadow-btn:  0 2px 20px rgba(249, 115, 22, 0.5);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Hero */
+  --hero-height:     85vh;
+  --hero-min-height: 560px;
+
+  /* Cards */
+  --card-width:  200px;
+  --card-radius: var(--radius-md);
+
+  /* Layout */
+  --section-gap:  48px;
+  --page-padding: 0 48px;
+}
+
+/* ─── Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Home Page Layout ─── */
+.home-page {
+  background: var(--color-bg);
+  min-height: 100vh;
+  color: var(--color-text-primary);
+}
+
+.home-page__sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding: 40px 0 80px;
+}
+
+/* ═══════════════════════════════════════════════════
+   HERO BANNER
+   ═══════════════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: var(--hero-height);
+  min-height: var(--hero-min-height);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Backdrop */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  transform: scale(1.04);
+  animation: hero-subtle-zoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes hero-subtle-zoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.12); }
+}
+
+/* Warm orange tint overlay — brand identity di backdrop */
+.hero__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 70% 40%,
+    rgba(249, 115, 22, 0.18) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Ambient Particles — full orange palette */
+.hero__ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.14;
+  animation: float-particle 14s ease-in-out infinite;
+}
+
+/* Particle 1 — deep orange blob kanan atas */
+.hero__particle--1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.7), transparent 65%);
+  top: -220px;
+  right: 0%;
+  animation-delay: 0s;
+}
+
+/* Particle 2 — amber/gold blob tengah */
+.hero__particle--2 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.45), transparent 70%);
+  bottom: 5%;
+  right: 28%;
+  animation-delay: -5s;
+}
+
+/* Particle 3 — warm ember kiri */
+.hero__particle--3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(234, 108, 8, 0.35), transparent 70%);
+  top: 15%;
+  left: 2%;
+  animation-delay: -9s;
+}
+
+/* Particle 4 — subtle warm kanan bawah */
+.hero__particle--4 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.25), transparent 70%);
+  bottom: 20%;
+  right: 8%;
+  animation-delay: -3s;
+}
+
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0px)   scale(1); }
+  50%       { transform: translateY(-28px) scale(1.06); }
+}
+
+/* Playing indicator bars */
+.hero__playing-indicator {
+  position: absolute;
+  bottom: 26px;
+  right: 88px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  opacity: 0.45;
+}
+
+.hero__playing-indicator span {
+  width: 3px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  animation: audio-bar 1.2s ease-in-out infinite;
+}
+
+.hero__playing-indicator span:nth-child(1) { animation-delay: 0s;    height: 8px; }
+.hero__playing-indicator span:nth-child(2) { animation-delay: 0.2s;  height: 16px; }
+.hero__playing-indicator span:nth-child(3) { animation-delay: 0.4s;  height: 12px; }
+.hero__playing-indicator span:nth-child(4) { animation-delay: 0.6s;  height: 20px; }
+
+@keyframes audio-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50%       { transform: scaleY(1); }
+}
+
+/* Gradient fade — warm dark, bukan hitam datar */
+.hero__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 25%,
+    rgba(13, 9, 6, 0.3) 55%,
+    rgba(13, 9, 6, 0.85) 80%,
+    var(--color-bg) 100%
+  ),
+  linear-gradient(
+    to right,
+    rgba(13, 9, 6, 0.6) 0%,
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+/* ── Navbar-blend top fade ──────────────────────────────────
+   Menyambung gradasi putih/krem dari bawah navbar ke hero.
+   Warna diambil dari ujung bawah orange-to-white navbar fade.
+   ─────────────────────────────────────────────────────────── */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* tinggi cukup untuk menutup area transisi navbar */
+  height: 160px;
+  /* dari krem-putih (warna bawah navbar) memudar ke transparan */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 237, 213, 0.22)  0%,   /* peach/cream — matching navbar bottom */
+    rgba(249, 115, 22,  0.08)  35%,  /* orange tipis */
+    transparent               100%
+  );
+  z-index: 3; /* di atas backdrop tapi di bawah content */
+  pointer-events: none;
+}
+
+/* Hero Content */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: var(--page-padding);
+  padding-bottom: 80px;
+  max-width: 620px;
+}
+
+/* Exclusive Badge */
+.hero__exclusive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(249, 115, 22, 0.18);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 18px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.2);
+}
+
+.hero__exclusive-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: pulse-dot 2s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--color-accent);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* Title */
+.hero__title {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.9), 0 0 60px rgba(249, 115, 22, 0.08);
+  margin-bottom: 18px;
+}
+
+/* Meta */
+.hero__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.hero__dot { opacity: 0.4; }
+
+.hero__rating {
+  background: rgba(249, 115, 22, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: var(--color-accent-hover);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero__genre-tag {
+  background: rgba(249, 115, 22, 0.15);
+  color: var(--color-accent);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Description */
+.hero__description {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  margin-bottom: 32px;
+  max-width: 500px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Action Buttons */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.hero__btn:active {
+  transform: scale(0.96) !important;
+}
+
+/* Primary — solid orange */
+.hero__btn--primary {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-deep) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+
+.hero__btn--primary:hover {
+  background: linear-gradient(135deg, var(--color-accent-hover) 0%, var(--color-accent) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(249, 115, 22, 0.6);
+}
+
+/* Secondary — ghost orange */
+.hero__btn--secondary {
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--color-text-primary);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.hero__btn--secondary:hover {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: rgba(249, 115, 22, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.2);
+}
+
+/* Sound Controls */
+.hero__sound-controls {
+  position: absolute;
+  bottom: 80px;
+  right: 48px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero__mute-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(13, 9, 6, 0.7);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+  backdrop-filter: blur(8px);
+}
+
+.hero__mute-btn:hover {
+  background: rgba(249, 115, 22, 0.2);
+  border-color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.hero__age-rating {
+  background: rgba(13, 9, 6, 0.75);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(4px);
+}
+
+/* ═══════════════════════════════════════════════════
+   DRAMA ROW
+   ═══════════════════════════════════════════════════ */
+
+.drama-row {
+  padding: 0;
+}
+
+/* Header */
+.drama-row__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--page-padding);
+  margin-bottom: 18px;
+}
+
+.drama-row__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+  /* Orange accent left border */
+  padding-left: 14px;
+  border-left: 3px solid var(--color-accent);
+  position: relative;
+}
+
+.drama-row__more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast), gap var(--transition-fast);
+  padding: 4px 0;
+  letter-spacing: 0.02em;
+}
+
+.drama-row__more-link:hover {
+  color: var(--color-accent-hover);
+  gap: 7px;
+}
+
+/* Scroll Wrapper */
+.drama-row__scroll-wrapper {
+  position: relative;
+}
+
+/* Arrow Buttons */
+.drama-row__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-60%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(13, 9, 6, 0.92);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.drama-row__arrow:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: translateY(-60%) scale(1.1);
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5);
+}
+
+.drama-row__arrow--left  { left: 8px; }
+.drama-row__arrow--right { right: 8px; }
+
+/* Cards Container */
+.drama-row__cards {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 8px 48px 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.drama-row__cards::-webkit-scrollbar {
+  display: none;
+}
+
+.drama-row__card-wrapper {
+  flex: 0 0 var(--card-width);
+}
+
+/* ═══════════════════════════════════════════════════
+   DRAMA CARD
+   ═══════════════════════════════════════════════════ */
+
+.drama-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  cursor: pointer;
+}
+
+/* Thumbnail */
+.drama-card__thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  border: 1px solid rgba(249, 115, 22, 0.06);
+}
+
+.drama-card:hover .drama-card__thumbnail {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(249, 115, 22, 0.2);
+}
+
+.drama-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient Placeholder */
+.drama-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drama-card__placeholder-text {
+  font-size: 52px;
+  font-weight: 900;
+  color: rgba(249, 115, 22, 0.4);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Rank Badge — orange */
+.drama-card__rank {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.55);
+}
+
+/* Badge (Hot, New, Top 10) */
+.drama-card__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(13, 9, 6, 0.82);
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  letter-spacing: 0.04em;
+}
+
+/* Exclusive Tag */
+.drama-card__exclusive {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(13, 9, 6, 0.82);
+  color: var(--color-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.drama-card__exclusive-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 4px var(--color-accent);
+}
+
+.drama-card__rank ~ .drama-card__exclusive {
+  top: 36px;
+}
+
+/* Hover Overlay */
+.drama-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 9, 6, 0.95) 0%,
+    rgba(13, 9, 6, 0.45) 50%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.drama-card__overlay--visible {
+  opacity: 1;
+}
+
+.drama-card__play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep));
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.65);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.drama-card__play-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 28px rgba(249, 115, 22, 0.8);
+}
+
+.drama-card__info {
+  text-align: center;
+}
+
+.drama-card__episodes {
+  font-size: 11px;
+  color: rgba(255, 248, 240, 0.9);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.drama-card__genre {
+  font-size: 10px;
+  color: rgba(249, 115, 22, 0.75);
+  font-weight: 600;
+}
+
+/* Episodes Bar — always visible */
+.drama-card__episodes-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 10px 8px;
+  background: linear-gradient(to top, rgba(13, 9, 6, 0.9), transparent);
+  font-size: 11px;
+  color: rgba(255, 248, 240, 0.75);
+  font-weight: 600;
+}
+
+/* Title */
+.drama-card__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+  padding: 0 2px;
+  transition: color var(--transition-fast);
+}
+
+.drama-card:hover .drama-card__title {
+  color: var(--color-accent-hover);
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION DIVIDER — orange gradient line
+   ═══════════════════════════════════════════════════ */
+
+.home-page__sections > .drama-row + .drama-row {
+  border-top: 1px solid rgba(249, 115, 22, 0.06);
+  padding-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 0 20px;
+    --card-width:   140px;
+    --hero-height:  70vh;
+  }
+
+  .hero__content {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 60px;
+    max-width: 100%;
+  }
+
+  .hero__title {
+    font-size: 1.9rem;
+  }
+
+  .hero__description {
+    font-size: 13px;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .hero__btn {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  .hero__sound-controls {
+    bottom: 64px;
+    right: 20px;
+  }
+
+  .hero__playing-indicator {
+    right: 24px;
+    bottom: 20px;
+  }
+
+  .drama-row__cards {
+    padding: 8px 20px 16px;
+    gap: 10px;
+  }
+
+  .drama-row__arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --card-width: 120px;
+  }
+
+  .hero__actions {
+    gap: 8px;
+  }
+
+  .hero__btn span {
+    font-size: 13px;
+  }
+}

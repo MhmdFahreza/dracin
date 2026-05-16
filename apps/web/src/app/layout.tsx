@@ -35,16 +35,16 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-zinc-950 text-white">
         <Navbar />
 
-        {/* Fog kiri layar */}
+        {/* Fog kiri layar — diperlebar & lebih tebal */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-y-0 left-0 z-20 w-10 bg-gradient-to-r from-orange-500/10 to-transparent"
+          className="pointer-events-none fixed inset-y-0 left-0 z-20 w-20 bg-gradient-to-r from-orange-900/25 via-orange-800/10 to-transparent"
         />
 
-        {/* Fog kanan layar */}
+        {/* Fog kanan layar — diperlebar & lebih tebal */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-orange-500/10 to-transparent"
+          className="pointer-events-none fixed inset-y-0 right-0 z-20 w-20 bg-gradient-to-l from-orange-900/25 via-orange-800/10 to-transparent"
         />
 
         <main className="flex flex-1 flex-col pt-16">
