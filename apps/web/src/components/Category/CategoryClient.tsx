@@ -20,7 +20,7 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 
 import CategoryFilter from "@/components/Category/CategoryFilter";
 import CategoryGrid   from "@/components/Category/CategoryGrid";
-import Pagination     from "@/components/Category/Pagination";
+import Pagination     from "@/components/Pagination";
 
 import { filterDramasByTag, CATEGORY_TAGS } from "@/lib/category-data";
 import type { CategoryDrama } from "@/types/category";

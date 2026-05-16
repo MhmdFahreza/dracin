@@ -1,12 +1,3 @@
-// =============================================================================
-// src/components/Category/Pagination.tsx
-// DramaBox-style numbered pagination component.
-// Shows: [< Prev] [1] [2] … [5] … [totalPages] [Next >]
-// Truncates with ellipsis when total pages > 7.
-//
-// No manual useCallback — the React Compiler handles memoization.
-// =============================================================================
-
 "use client";
 
 import React from "react";

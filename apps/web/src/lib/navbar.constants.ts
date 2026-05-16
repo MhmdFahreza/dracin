@@ -9,7 +9,7 @@ import type { NavLink, Language } from '@/types/navbar';
 export const NAV_LINKS: readonly NavLink[] = [
   { href: '/',         label: 'Home',     id: 'home'     },
   { href: '/category', label: 'Category', id: 'category' },
-  { href: '/my-list',  label: 'My List',  id: 'my-list'  },
+  { href: '/mylist',  label: 'My List',  id: 'mylist'  },
 ] as const;
 
 export const SUPPORTED_LANGUAGES: readonly Language[] = [
